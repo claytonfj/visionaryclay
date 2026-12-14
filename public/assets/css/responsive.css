@@ -1,0 +1,30 @@
+@media(max-width:1024px){
+  .lots-grid{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .faq-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav{padding:16px 22px}
+  .nav-links,.btn-nav{display:none}
+  .nav-logo img{height:50px}
+  .burger{display:flex}
+  section{padding:80px 22px}
+  .hero-content{padding:0 22px}
+  .hero-stats{position:static;margin-top:44px;flex-wrap:wrap;gap:22px;padding:0}
+  .lots-grid{grid-template-columns:1fr 1fr}
+  .configurateur{padding:24px 18px}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .proc-step:first-child{border-radius:18px 0 0 0}
+  .proc-step:last-child{border-radius:0 0 18px 0}
+  .footer-grid{grid-template-columns:1fr;gap:36px}
+  .footer-logo img{height:36px}
+  .modal{padding:30px 22px}
+  .services-head{flex-direction:column}
+  footer{padding:52px 22px 32px}
+}
+@media(max-width:480px){
+  .packs-grid,.process-grid{grid-template-columns:1fr}
+  .proc-step:first-child,.proc-step:last-child{border-radius:0}
+  .process-grid{border-radius:18px;overflow:hidden}
+}

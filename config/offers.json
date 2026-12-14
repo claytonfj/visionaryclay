@@ -1,0 +1,80 @@
+{
+  "_doc": "Prix en centimes. Le site ne prend AUCUN paiement : ces prix sont affichés et repris dans l'email de demande, le paiement se règle ensuite avec le client (DM / mail). Après modification : redémarrer le serveur.",
+
+  "bracelet": {
+    "priceCents": 2000,
+    "trio": { "qty": 3, "priceCents": 5000 },
+    "tiles": 12,
+    "tileWidthMm": 9.5,
+    "tileHeightMm": 13,
+    "maxPerRequest": 10,
+    "colors": [
+      { "value": "black", "label": "Noir" },
+      { "value": "white", "label": "Blanc" }
+    ]
+  },
+
+  "media": [
+    { "id": "cd", "name": "CD Custom", "priceCents": 2500 },
+    { "id": "dvd", "name": "DVD Custom", "priceCents": 3000, "note": "menu interactif +5€" }
+  ],
+
+  "bundles": [
+    {
+      "id": "solo",
+      "name": "SOLO",
+      "tag": "Bracelet",
+      "contents": "1 bracelet Bazo personnalisé",
+      "bracelets": 1, "cds": 0,
+      "priceCents": 2000,
+      "fullPriceCents": 2000
+    },
+    {
+      "id": "trio",
+      "name": "TRIO",
+      "tag": "Best-seller",
+      "contents": "3 bracelets Bazo personnalisés",
+      "bracelets": 3, "cds": 0,
+      "priceCents": 5000,
+      "fullPriceCents": 6000,
+      "featured": true
+    },
+    {
+      "id": "crew",
+      "name": "CREW",
+      "tag": "Entre potes",
+      "contents": "5 bracelets Bazo personnalisés",
+      "bracelets": 5, "cds": 0,
+      "priceCents": 8000,
+      "fullPriceCents": 10000
+    },
+    {
+      "id": "cd-solo",
+      "name": "CD SOLO",
+      "tag": "CD",
+      "contents": "1 CD custom : jaquette, boîtier et disque gravé",
+      "bracelets": 0, "cds": 1,
+      "priceCents": 2500,
+      "fullPriceCents": 2500
+    },
+    {
+      "id": "cd-5",
+      "name": "PACK 5 CD",
+      "tag": "1 CD offert",
+      "contents": "5 CD custom pour le prix de 4",
+      "bracelets": 0, "cds": 5,
+      "priceCents": 10000,
+      "fullPriceCents": 12500,
+      "featured": true
+    },
+    {
+      "id": "pack-artiste",
+      "name": "PACK ARTISTE",
+      "tag": "Pour ta sortie",
+      "contents": "10 CD custom (1 offert) + 1 bracelet Bazo offert, à personnaliser comme tu veux",
+      "bracelets": 1, "cds": 10,
+      "priceCents": 22500,
+      "fullPriceCents": 27000
+    }
+  ]
+}

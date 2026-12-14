@@ -1,0 +1,10 @@
+#faq{background:var(--black-2)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:56px}
+.faq-item{border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden;opacity:0;transform:translateY(18px)}
+.faq-q{padding:22px 26px;font-weight:600;font-size:14.5px;cursor:none;display:flex;align-items:center;justify-content:space-between;gap:14px;transition:background .3s;user-select:none}
+.faq-q:hover{background:rgba(255,215,0,.04)}
+.faq-icon{width:26px;height:26px;border:1px solid rgba(255,215,0,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--gold);flex-shrink:0;transition:transform .3s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-item.open{border-color:rgba(255,215,0,.2)}
+.faq-a{padding:0 26px;font-size:13px;color:rgba(255,255,255,.48);line-height:1.9;font-weight:300;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s}
+.faq-item.open .faq-a{max-height:200px;padding:2px 26px 22px}

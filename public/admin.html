@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — VisionaryClay</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/nav.css">
+<link rel="stylesheet" href="/assets/css/sections.css">
+<link rel="stylesheet" href="/assets/css/buttons.css">
+<link rel="stylesheet" href="/assets/css/packs.css">
+<link rel="stylesheet" href="/assets/css/modal.css">
+<link rel="stylesheet" href="/assets/css/responsive.css">
+<link rel="stylesheet" href="/assets/css/mobile.css">
+<link rel="stylesheet" href="/assets/css/shop.css">
+<link rel="stylesheet" href="/assets/css/bazo.css">
+</head>
+<body class="page">
+<nav id="nav">
+  <a href="/" class="nav-logo" aria-label="VisionaryClay — accueil"><img src="/assets/images/logo-web.png" width="900" height="359" alt="VisionaryClay"></a>
+  <div class="nav-actions">
+    <a href="/" class="page-back">← Site</a>
+  </div>
+</nav>
+<main class="page-main">
+  <section id="login" class="login-box" hidden>
+    <div class="s-label">Admin</div>
+    <h1 class="s-title">CONNEXION</h1>
+    <form id="login-form" class="panel">
+      <div class="shop-field"><label for="password">Mot de passe</label><input class="shop-input" id="password" type="password" autocomplete="current-password" required></div>
+      <div id="login-error" hidden></div>
+      <button class="btn-primary pay-btn-main" type="submit">Entrer →</button>
+    </form>
+  </section>
+
+  <section id="dash" hidden>
+    <div class="s-label">Admin</div>
+    <div class="admin-top" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <h1 class="s-title">MAQUETTES BRACELETS</h1>
+      <button class="btn-sm" id="logout" type="button">Déconnexion</button>
+    </div>
+    <div class="admin-stats" id="stats"></div>
+    <div class="admin-filters" role="group" aria-label="Filtrer par statut">
+      <button class="chip on" data-status="" type="button">Toutes</button>
+      <button class="chip" data-status="new" type="button">Nouvelles</button>
+      <button class="chip" data-status="contacted" type="button">Client contacté</button>
+      <button class="chip" data-status="paid" type="button">Payées</button>
+      <button class="chip" data-status="printing" type="button">À l'imprimerie</button>
+      <button class="chip" data-status="done" type="button">Terminées</button>
+      <button class="chip" data-status="cancelled" type="button">Annulées</button>
+    </div>
+    <div class="admin-orders" id="orders"></div>
+  </section>
+</main>
+<footer class="page-footer">
+  <span>© 2026 VisionaryClay</span>
+  <nav aria-label="Liens légaux"><a href="/cgv">CGV</a><a href="/mentions-legales">Mentions légales</a><a href="/mentions-legales#confidentialite">Confidentialité</a></nav>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/assets/js/shop/admin.js"></script>
+</body>
+</html>

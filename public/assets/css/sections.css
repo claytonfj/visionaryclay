@@ -1,0 +1,5 @@
+section{padding:120px 52px}
+.s-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:12px;opacity:0;transform:translateX(-20px)}
+.s-label::before{content:'';width:30px;height:1px;background:var(--gold)}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,6vw,76px);line-height:.93;letter-spacing:1px;margin-bottom:14px}
+.s-sub{color:rgba(255,255,255,.45);font-size:clamp(14px,1.2vw,17px);line-height:1.85;font-weight:300;max-width:520px}

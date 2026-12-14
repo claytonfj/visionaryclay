@@ -1,0 +1,13 @@
+footer{background:var(--black-2);border-top:1px solid rgba(255,255,255,.06);padding:64px 52px 40px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;margin-bottom:56px}
+.footer-logo{display:block;margin-bottom:14px;text-decoration:none}
+.footer-logo img{height:144px;width:auto;display:block}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.32);line-height:1.9;font-weight:300;max-width:250px}
+.footer-col-title{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:18px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;gap:14px}
+.footer-copy{font-size:11.5px;color:rgba(255,255,255,.22)}
+.social-link{width:36px;height:36px;border:1px solid rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.38);text-decoration:none;font-size:15px;transition:all .3s}
+.social-link:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}

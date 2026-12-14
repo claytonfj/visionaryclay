@@ -1,0 +1,4 @@
+.marquee-wrap{background:var(--gold);overflow:hidden;padding:18px 0}
+.marquee-track{display:flex;animation:marq 22s linear infinite;white-space:nowrap}
+.marquee-item{display:inline-flex;align-items:center;gap:20px;padding:0 20px;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:3px;color:var(--black);flex-shrink:0}
+.marquee-dot{width:5px;height:5px;background:rgba(0,0,0,.3);border-radius:50%;flex-shrink:0}

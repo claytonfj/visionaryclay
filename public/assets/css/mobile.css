@@ -1,0 +1,171 @@
+/* ==========================================================
+   MOBILE / PERFORMANCE LAYER
+   Loaded last. Fixes cross-device bugs without changing the
+   desktop design.
+   ========================================================== */
+
+/* ---------- GLOBAL ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+img,video{max-width:100%}
+section[id]{scroll-margin-top:70px}
+a,button,.chip,.faq-q,.qty-btn,.config-qty-btn{touch-action:manipulation}
+
+/* Hero: real visible height on mobile browsers (address bar) */
+#hero{height:100vh;height:100svh}
+.hero-bg{background:#080808}
+
+/* Invisible overlays must not cost GPU when closed */
+.modal-overlay{visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}
+.modal-overlay.open{visibility:visible;transition:opacity .3s,visibility 0s}
+.modal{max-height:90vh;max-height:90dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+/* Mobile menu */
+.mob-nav{overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transition:transform .45s cubic-bezier(.77,0,.175,1),visibility 0s linear .45s}
+.mob-nav.open{visibility:visible;transition:transform .45s cubic-bezier(.77,0,.175,1),visibility 0s}
+body.mob-lock{overflow:hidden}
+.burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* FAQ: never cut long answers on narrow screens */
+.faq-item.open .faq-a{max-height:600px}
+
+/* Gallery: smooth native swipe */
+.gallery-scroll{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.g-item img{-webkit-user-drag:none;user-select:none}
+
+/* ---------- FALLBACK IF ANIMATIONS (GSAP) FAIL ---------- */
+.no-anim .s-label,.no-anim .s-card,.no-anim .pack,.no-anim .proc-step,
+.no-anim .g-item,.no-anim .faq-item,.no-anim .hero-sub,.no-anim .hero-btns,
+.no-anim .hero-chip,.no-anim .hero-stats,.no-anim .hero-title .line span{opacity:1!important;transform:none!important}
+
+/* ---------- TOUCH DEVICES ---------- */
+@media (hover:none),(pointer:coarse){
+  .cursor,.cursor-ring{display:none!important}
+  body,a,button,.btn-primary,.btn-outline,.btn-sm,.btn-nav,.faq-q,.chip,.pay-btn,
+  .pack-btn,.qty-btn,.config-qty-btn,.modal-close,.gallery-scroll{cursor:auto}
+  a,button,.faq-q,.chip{cursor:pointer}
+  /* no "sticky" hover lifts after a tap */
+  .s-card:hover{transform:none!important}
+  .s-card:hover .s-img{transform:none}
+  .pay-btn:hover{transform:none}
+  .btn-primary:hover,.btn-nav:hover{transform:none}
+  /* gallery titles visible without hover */
+  .g-overlay{opacity:1}
+  .g-item:hover img{transform:none}
+  /* grain: static (animated full-screen layer is heavy on phones) */
+  body::after{animation:none}
+}
+
+/* ---------- TABLET ---------- */
+@media (max-width:1024px){
+  nav{padding-left:32px;padding-right:32px}
+  .nav-links{gap:24px}
+}
+@media (max-width:900px) and (min-width:769px){
+  .nav-links{display:none}
+  .burger{display:flex}
+}
+
+/* ---------- PHONE ---------- */
+@media (max-width:768px){
+  /* responsive.css hid the "Commander" button inside the mobile menu too */
+  .mob-nav .btn-nav{display:inline-block}
+  nav{padding:10px 18px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+  .nav-logo img{height:50px}
+  .burger{padding:10px;margin-right:-10px}
+
+  #hero{min-height:560px}
+  .hero-content{padding-top:70px}
+  .hero-sub{margin-bottom:34px}
+  .hero-fade{height:140px}
+
+  .services-head{margin-bottom:44px}
+
+  .disc-tiers{margin-bottom:40px}
+  .disc-tier{padding:12px 16px;min-width:74px}
+
+  .g-item img{height:260px}
+
+  .faq-q{padding:18px 18px}
+  .faq-a{padding:0 18px}
+  .faq-item.open .faq-a{padding:2px 18px 18px}
+
+  #cta{padding:100px 22px}
+  #cta::before{width:420px;height:420px}
+
+  .modal-title{font-size:34px;padding-right:44px}
+  .modal-close{top:16px;right:16px}
+  .pay-btn{padding:14px 16px;gap:12px}
+  .pay-icon{width:40px;height:40px}
+}
+
+/* ---------- SMALL PHONE ---------- */
+@media (max-width:560px){
+  .lots-grid{grid-template-columns:1fr}
+  .lot-img{height:150px}
+
+  .disc-arr{display:none}
+  .disc-tiers{gap:8px}
+  .disc-tier{flex:1 1 calc(33.333% - 8px);min-width:0;padding:10px 6px}
+  .disc-qty{font-size:22px}
+  .disc-pct{font-size:11px}
+
+  .configurateur{padding:22px 14px}
+  .config-row{gap:10px;padding:12px}
+  .config-row-icon{width:26px;font-size:19px}
+  .config-qty-btn{width:36px;height:36px}
+  .config-qty-num{width:28px}
+  .config-total-box{padding:18px 16px}
+  .config-final-price{font-size:44px}
+
+  .qty-btn{width:38px;height:38px}
+
+  .gallery-scroll{gap:10px}
+  .g-item{max-width:78vw}
+  .g-item img{width:100%;object-fit:cover}
+
+  .hero-btns a,.cta-btns a{flex:1 1 100%;justify-content:center;text-align:center}
+  .cta-btns a{padding:16px 22px!important}
+
+  .footer-bottom{justify-content:center;text-align:center}
+}
+
+/* ---------- VERY SMALL (≤360px) ---------- */
+@media (max-width:360px){
+  section{padding:70px 16px}
+  .hero-content{padding-left:16px;padding-right:16px}
+  .hero-title{font-size:52px}
+  .btn-primary,.btn-outline{padding:14px 22px;letter-spacing:1px}
+  .s-body{padding:20px}
+  .mob-nav a{font-size:42px}
+}
+
+/* ---------- LANDSCAPE PHONES ---------- */
+@media (max-height:500px) and (orientation:landscape){
+  #hero{min-height:100vh;min-height:100svh}
+  .hero-content{padding-top:64px;padding-bottom:24px}
+  .hero-title{font-size:clamp(40px,8vw,72px);margin-bottom:16px}
+  .hero-sub{margin-bottom:20px}
+  .mob-nav{justify-content:flex-start;padding:80px 0 30px;gap:14px}
+  .mob-nav a{font-size:34px}
+}
+
+/* ---------- ACCESSIBILITY: REDUCED MOTION ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  body::after{animation:none}
+  .marquee-track{animation-duration:60s}
+}
+
+/* Mobile : tous les titres de section calés à gauche */
+@media (max-width:768px){
+  .services-head{align-items:flex-start}
+  .bd-head{text-align:left;margin-bottom:36px}
+  .bd-head .s-label,.cta-label{justify-content:flex-start}
+  .bd-head .s-sub{margin:0}
+  #cta{text-align:left;padding-left:22px;padding-right:22px}
+  .cta-sub{margin-left:0;margin-right:0}
+  .cta-btns{justify-content:flex-start}
+}

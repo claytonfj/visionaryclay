@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/images/icon-512.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<meta name="description" content="VisionaryClay — Bracelets Bazo personnalisés avec tes images (aperçu 3D), CD et DVD sur mesure.">
+<title>VisionaryClay — Bracelets Bazo personnalisés, CD &amp; DVD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/loader.css">
+<link rel="stylesheet" href="assets/css/cursor.css">
+<link rel="stylesheet" href="assets/css/nav.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/buttons.css">
+<link rel="stylesheet" href="assets/css/marquee.css">
+<link rel="stylesheet" href="assets/css/services.css">
+<link rel="stylesheet" href="assets/css/packs.css">
+<link rel="stylesheet" href="assets/css/realisations.css">
+<link rel="stylesheet" href="assets/css/process.css">
+<link rel="stylesheet" href="assets/css/faq.css">
+<link rel="stylesheet" href="assets/css/cta.css">
+<link rel="stylesheet" href="assets/css/footer.css">
+<link rel="stylesheet" href="assets/css/modal.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/mobile.css">
+<link rel="stylesheet" href="assets/css/shop.css">
+<link rel="stylesheet" href="assets/css/bazo.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+
+<!-- LOGOS OFFICIELS (Instagram, TikTok) : réutilisés partout via <use href="#ico-…"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ico-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+  <symbol id="ico-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="ico-tt-color" viewBox="0 0 26 26">
+    <use href="#ico-tt" x="0" y="0" width="24" height="24" color="#25F4EE"/>
+    <use href="#ico-tt" x="1.6" y="1.6" width="24" height="24" color="#FE2C55"/>
+    <use href="#ico-tt" x=".8" y=".8" width="24" height="24" color="#fff"/>
+  </symbol>
+</svg>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-logo"><img src="assets/images/logo-web.png" width="900" height="359" alt="VisionaryClay"></div>
+  <div class="loader-bar-bg"><div class="loader-bar" id="lbar"></div></div>
+  <div class="loader-pct" id="lpct">0%</div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mob-nav">
+  <a href="#bracelets" data-close-mob>Bracelets</a>
+  <a href="#bundles" data-close-mob>Bundles</a>
+  <a href="#services" data-close-mob>CD &amp; DVD</a>
+  <a href="#process" data-close-mob>Process</a>
+  <a href="#faq" data-close-mob>FAQ</a>
+  <a href="#bracelets" class="btn-nav" data-close-mob>Créer mon bracelet</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo" aria-label="VisionaryClay — accueil">
+    <img src="assets/images/logo-web.png" width="900" height="359" alt="VisionaryClay">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#bracelets">Bracelets</a></li>
+    <li><a href="#bundles">Bundles</a></li>
+    <li><a href="#services">CD &amp; DVD</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#bracelets" class="btn-nav">Créer mon bracelet</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mob-nav"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <picture>
+    <source type="image/webp" media="(max-width: 900px) and (orientation: portrait)" srcset="assets/images/hero-mobile.webp">
+    <source type="image/jpeg" media="(max-width: 900px) and (orientation: portrait)" srcset="assets/images/hero-mobile.jpg">
+    <source type="image/webp" media="(max-width: 900px)" srcset="assets/images/hero-custom-1280.webp">
+    <source type="image/webp" srcset="assets/images/hero-custom.webp">
+    <img class="hero-bg" id="hero-bg" src="assets/images/hero-custom.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero-gradient"></div>
+  <div class="hero-fade"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span class="line"><span>PERSONNALISE</span></span>
+      <span class="line"><span class="gold">TES CD, DVD</span></span>
+      <span class="line"><span>&amp; BRACELETS.</span></span>
+    </h1>
+    <p class="hero-sub">Tes visuels, ton style, ton objet unique. Bracelets Bazo à tes images avec aperçu 3D avant fabrication, CD et DVD sur mesure pochette comprise.</p>
+    <div class="hero-btns">
+      <a href="#bracelets" class="btn-primary">✦ Créer mon bracelet</a>
+      <a href="#bundles" class="btn-outline">Voir les bundles →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">BRACELET BAZO<span class="marquee-dot"></span></span>
+    <span class="marquee-item">20€ LE BRACELET<span class="marquee-dot"></span></span>
+    <span class="marquee-item">3 POUR 50€<span class="marquee-dot"></span></span>
+    <span class="marquee-item">TES 12 IMAGES<span class="marquee-dot"></span></span>
+    <span class="marquee-item">NOIR OU BLANC<span class="marquee-dot"></span></span>
+    <span class="marquee-item">APERÇU 3D<span class="marquee-dot"></span></span>
+    <span class="marquee-item">CD &amp; DVD SUR DEMANDE<span class="marquee-dot"></span></span>
+    <span class="marquee-item">VISIONARYCLAY<span class="marquee-dot"></span></span>
+    <span class="marquee-item">BRACELET BAZO<span class="marquee-dot"></span></span>
+    <span class="marquee-item">20€ LE BRACELET<span class="marquee-dot"></span></span>
+    <span class="marquee-item">3 POUR 50€<span class="marquee-dot"></span></span>
+    <span class="marquee-item">TES 12 IMAGES<span class="marquee-dot"></span></span>
+    <span class="marquee-item">NOIR OU BLANC<span class="marquee-dot"></span></span>
+    <span class="marquee-item">APERÇU 3D<span class="marquee-dot"></span></span>
+    <span class="marquee-item">CD &amp; DVD SUR DEMANDE<span class="marquee-dot"></span></span>
+    <span class="marquee-item">VISIONARYCLAY<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- STUDIO BRACELET BAZO -->
+<section id="bracelets">
+  <div class="services-head">
+    <div>
+      <div class="s-label">Bracelet Bazo personnalisé</div>
+      <h2 class="s-title">CRÉE TON<br>BRACELET</h2>
+    </div>
+    <p class="s-sub">12 tuiles, 12 images : les tiennes. Ajoute tes photos, place-les dans l'ordre, choisis noir ou blanc et fais tourner ton bracelet en 3D. Quand il te plaît, envoie-moi la maquette, je m'occupe du reste. <b class="bz-price-hint">20€ le bracelet · 3 pour 50€</b></p>
+  </div>
+
+  <div class="bz-studio" id="bz-studio">
+    <!-- Aperçu 3D -->
+    <div class="bz-view">
+      <div class="bz-canvas" id="bz-canvas" aria-label="Aperçu 3D du bracelet (glisse pour le faire tourner)">
+        <div class="bz-canvas-msg" id="bz-canvas-msg">Chargement de l'aperçu 3D…</div>
+      </div>
+      <div class="bz-view-bar">
+        <div class="bz-seg" role="group" aria-label="Vue">
+          <button type="button" class="on" data-view="front">Face</button>
+          <button type="button" data-view="side">Côté</button>
+          <button type="button" data-view="top">Dessus</button>
+        </div>
+        <div class="bz-seg" role="group" aria-label="Zoom">
+          <button type="button" data-zoom="out" aria-label="Dézoomer">−</button>
+          <button type="button" data-zoom="in" aria-label="Zoomer">+</button>
+        </div>
+      </div>
+      <p class="bz-hint">Glisse pour faire tourner · clique une tuile pour la modifier</p>
+    </div>
+
+    <!-- Contrôles -->
+    <div class="bz-panel">
+      <div class="bz-block">
+        <div class="chip-label">Tes bracelets</div>
+        <div class="bz-tabs" id="bz-tabs" role="tablist" aria-label="Bracelets"></div>
+      </div>
+
+      <div class="bz-block">
+        <div class="chip-label">Couleur du bracelet</div>
+        <div class="bz-colors" id="bz-colors" role="radiogroup" aria-label="Couleur">
+          <button type="button" role="radio" data-color="black"><span class="sw black"></span>Noir</button>
+          <button type="button" role="radio" data-color="white"><span class="sw white"></span>Blanc</button>
+        </div>
+      </div>
+
+      <div class="bz-block">
+        <div class="bz-block-head">
+          <div class="chip-label">Tes 12 images <span class="bz-count" id="bz-count">0/12</span></div>
+          <div class="bz-mini-actions">
+            <button type="button" class="bz-link" id="bz-fill">Compléter en répétant</button>
+            <button type="button" class="bz-link" id="bz-clear">Tout vider</button>
+          </div>
+        </div>
+        <div class="bz-tiles" id="bz-tiles"></div>
+        <label class="bz-drop" id="bz-drop">
+          <input type="file" id="bz-files" accept="image/*" multiple hidden>
+          <span class="bz-drop-ico">＋</span>
+          <span><b>Ajouter des photos</b><br><small>ou glisse-les ici · elles remplissent les tuiles dans l'ordre</small></span>
+        </label>
+      </div>
+
+      <div class="bz-block bz-editor" id="bz-editor" hidden>
+        <div class="bz-block-head">
+          <div class="chip-label">Tuile <span id="bz-ed-num">1</span></div>
+          <button type="button" class="bz-link" id="bz-ed-close">Fermer</button>
+        </div>
+        <div class="bz-ed-grid">
+          <div class="bz-ed-frame"><canvas id="bz-ed-canvas" width="230" height="290" aria-label="Glisse pour recadrer"></canvas><span class="bz-ed-tip">Glisse pour recadrer</span></div>
+          <div class="bz-ed-ctrls">
+            <label class="bz-range">Zoom<input type="range" id="bz-ed-zoom" min="-3" max="2" step="any" value="0"></label>
+            <div class="bz-ed-row">
+              <button type="button" class="bz-btn" data-ed="left" aria-label="Déplacer à gauche">◀</button>
+              <button type="button" class="bz-btn" data-ed="right" aria-label="Déplacer à droite">▶</button>
+              <button type="button" class="bz-btn" data-ed="center">Recentrer</button>
+              <button type="button" class="bz-btn" data-ed="fit" title="Dézoome pour voir toute l'image, le fond remplit le reste">Image entière</button>
+            </div>
+            <div class="bz-ed-row">
+              <button type="button" class="bz-btn" data-ed="apply-all" title="Copie le zoom et le recadrage de cette tuile sur toutes les autres">Appliquer ce zoom à toutes les tuiles</button>
+            </div>
+            <div class="bz-ed-row">
+              <button type="button" class="bz-btn" data-ed="replace">Remplacer</button>
+              <button type="button" class="bz-btn danger" data-ed="remove">Retirer</button>
+            </div>
+            <input type="file" id="bz-ed-file" accept="image/*" hidden>
+            <p class="bz-ed-name" id="bz-ed-name"></p>
+          </div>
+        </div>
+        <div class="bz-ed-bg">
+          <div class="bz-block-head">
+            <div class="chip-label">Couleur du fond</div>
+            <button type="button" class="bz-link" data-ed="bg-all">Même fond partout</button>
+          </div>
+          <div class="bz-bgs" id="bz-ed-bg" role="group" aria-label="Couleur du fond de la tuile">
+            <label class="bz-bg bz-bg-custom" title="Choisir une autre couleur"><input type="color" id="bz-ed-bg-custom" value="#ffffff" aria-label="Autre couleur de fond"></label>
+          </div>
+          <p class="bz-ed-hint">Visible derrière un logo PNG transparent, ou autour de l'image si tu dézoomes.</p>
+        </div>
+      </div>
+
+      <div class="bz-total">
+        <div>
+          <div class="chip-label">Total</div>
+          <div class="bz-total-line"><span class="config-final-price" id="bz-total">20€</span><span class="config-final-old" id="bz-total-old"></span></div>
+          <div class="bz-total-sub" id="bz-total-sub">1 bracelet</div>
+        </div>
+        <button type="button" class="btn-primary" id="bz-send">✦ Envoyer ma maquette</button>
+      </div>
+      <p class="bz-note">Aucun paiement sur le site : je reçois ta maquette, je te recontacte par email ou en DM pour le règlement et la livraison.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLES -->
+<section id="bundles">
+  <div class="bd-head">
+    <div class="s-label">Bundles</div>
+    <h2 class="s-title">PLUS T'EN PRENDS,<br>MOINS TU PAIES</h2>
+    <p class="s-sub">Bracelets ou CD : choisis ta formule. Les bracelets se créent ici, les CD se lancent en DM ou par mail.</p>
+  </div>
+  <div class="bd-grid" id="bd-grid" aria-live="polite"></div>
+</section>
+
+<!-- SERVICES CD / DVD (sur demande uniquement) -->
+<section id="services">
+  <div class="services-head">
+    <div>
+      <div class="s-label">CD &amp; DVD sur demande</div>
+      <h2 class="s-title">TON CD,<br>TON DVD</h2>
+    </div>
+    <p class="s-sub">Tu veux un CD ou un DVD précis ? Album, playlist, ta propre musique, un film ou un concert : fais-en la demande en DM sur Instagram ou TikTok, ou par mail. On cale tout ensemble, je t'envoie la maquette, et je lance la fabrication.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="s-card">
+      <div class="s-img-wrap">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=600&q=80" alt="CD Custom" class="s-img">
+        <span class="s-type">AUDIO</span>
+      </div>
+      <div class="s-body">
+        <div class="s-name">CD CUSTOM</div>
+        <p class="s-desc">N'importe quel album ou playlist, de n'importe quelle plateforme, ou ta propre musique. Jaquette, boîtier jewel case et disque gravé.</p>
+        <ul class="s-feats">
+          <li>Jaquette recto/verso imprimée</li>
+          <li>Boîtier jewel case</li>
+          <li>Disque gravé + artwork disc</li>
+          <li>Bracelet assorti en bundle</li>
+        </ul>
+        <div class="s-foot">
+          <div><span class="s-from">À partir de</span><span class="s-price">25€</span></div>
+          <a href="#contact-cd" class="btn-sm">Faire ma demande →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-card">
+      <div class="s-img-wrap">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&q=80" alt="DVD Custom" class="s-img">
+        <span class="s-type">VIDÉO</span>
+      </div>
+      <div class="s-body">
+        <div class="s-name">DVD CUSTOM</div>
+        <p class="s-desc">DVD personnalisé avec jaquette et gravure HD, menu interactif sur mesure en option. Films, séries ou concerts jamais sortis officiellement.</p>
+        <ul class="s-feats">
+          <li>Option menu interactif animé (+5€)</li>
+          <li>Jaquette boîtier standard</li>
+          <li>DVD±R 4.7 GB / 8.5 GB</li>
+          <li>Chapitres inclus</li>
+        </ul>
+        <div class="s-foot">
+          <div><span class="s-from">À partir de</span><span class="s-price">30€</span></div>
+          <a href="#contact-cd" class="btn-sm">Faire ma demande →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="dm-row" id="contact-cd">
+    <a href="https://www.instagram.com/visionary_clay" target="_blank" rel="noopener" class="btn-primary"><svg class="ico" aria-hidden="true"><use href="#ico-ig"/></svg> DM sur Instagram</a>
+    <a href="https://www.tiktok.com/@visionary_clay" target="_blank" rel="noopener" class="btn-outline"><svg class="ico" aria-hidden="true"><use href="#ico-tt"/></svg> DM sur TikTok</a>
+    <a href="mailto:contact.visionaryclay@gmail.com?subject=Demande%20CD%20%2F%20DVD" class="btn-outline">✉ Par mail</a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="s-label">Comment ça marche</div>
+  <h2 class="s-title">COMMENT<br>ÇA MARCHE</h2>
+  <p class="s-sub">Ton bracelet se crée directement ici. Pour un CD ou un DVD, tout passe par Instagram, TikTok ou mail.</p>
+  <h3 class="proc-group">✦ Bracelet Bazo</h3>
+  <div class="process-grid">
+    <div class="proc-step">
+      <span class="proc-n">01</span>
+      <span class="proc-icon">🖼️</span>
+      <div class="proc-title">TU AJOUTES TES IMAGES</div>
+      <p class="proc-desc">12 tuiles, 12 images : tes photos, tes covers, tes artistes, tes souvenirs. Tu les places dans l'ordre que tu veux et tu recadres chaque tuile.</p>
+    </div>
+    <div class="proc-step">
+      <span class="proc-n">02</span>
+      <span class="proc-icon">⚫</span>
+      <div class="proc-title">NOIR OU BLANC</div>
+      <p class="proc-desc">Tu choisis la couleur du bracelet et tu le fais tourner en 3D pour voir le rendu réel, tuile par tuile.</p>
+    </div>
+    <div class="proc-step">
+      <span class="proc-n">03</span>
+      <span class="proc-icon">📨</span>
+      <div class="proc-title">TU M'ENVOIES LA MAQUETTE</div>
+      <p class="proc-desc">En un clic. Je reçois directement le fichier d'impression, au bon format et dans ton ordre. Tu reçois un email de confirmation.</p>
+    </div>
+    <div class="proc-step">
+      <span class="proc-n">04</span>
+      <span class="proc-icon">🤝</span>
+      <div class="proc-title">ON CALE LE RÈGLEMENT</div>
+      <p class="proc-desc">Je te recontacte par mail ou en DM pour le règlement et la livraison. Rien n'est payé sur le site.</p>
+    </div>
+    <div class="proc-step">
+      <span class="proc-n">05</span>
+      <span class="proc-icon">🛠️</span>
+      <div class="proc-title">FABRICATION</div>
+      <p class="proc-desc">Impression, découpe, collage des tuiles et montage sur élastique : chaque bracelet est fait à la main.</p>
+    </div>
+    <div class="proc-step">
+      <span class="proc-n">06</span>
+      <span class="proc-icon">📦</span>
+      <div class="proc-title">ENVOI</div>
+      <p class="proc-desc">Ton bracelet est emballé avec soin et expédié, avec ton CD si tu as pris un bundle.</p>
+    </div>
+  </div>
+
+  <h3 class="proc-group">✦ CD &amp; DVD sur mesure</h3>
+  <p class="s-sub">Ton album, ta playlist ou ton projet : on le crée ensemble, et tu ne paies qu'une fois la maquette validée.</p>
+  <div class="process-grid">
+    <div class="proc-step">
+      <span class="proc-n">01</span>
+      <span class="proc-icon">💬</span>
+      <div class="proc-title">TU M'ÉCRIS EN DM</div>
+      <p class="proc-desc">Sur Instagram, TikTok ou par mail. Tu me présentes ton projet : un album, une playlist, ta propre musique, un film, un concert…</p>
+    </div>
+    <div class="proc-step">
+      <span class="proc-n">02</span>
+      <span class="proc-icon">🤝</span>
+      <div class="proc-title">ON CALE TOUT ENSEMBLE</div>
+      <p class="proc-desc">On échange sur tout ce que je dois réaliser : tracklist, jaquette, couleurs, disque, quantité. Tu m'envoies tes fichiers audio, ton lien de playlist ou tes photos pour la cover.</p>
+    </div>
+    <div class="proc-step">
+      <span class="proc-n">03</span>
+      <span class="proc-icon">🎨</span>
+      <div class="proc-title">JE CRÉE LES MAQUETTES</div>
+      <p class="proc-desc">Je réalise les maquettes sur mon logiciel et je te les envoie en message, en photos et en vidéos. On ajuste jusqu'à ce que tout soit parfait.</p>
+    </div>
+    <div class="proc-step">
+      <span class="proc-n">04</span>
+      <span class="proc-icon">🔒</span>
+      <div class="proc-title">TU VALIDES, TU RÈGLES</div>
+      <p class="proc-desc">Quand tout est bon pour toi, on cale le règlement en DM ou par mail. Rien n'est payé avant ta validation.</p>
+    </div>
+    <div class="proc-step">
+      <span class="proc-n">05</span>
+      <span class="proc-icon">💿</span>
+      <div class="proc-title">FABRICATION</div>
+      <p class="proc-desc">Impression, découpe, gravure, assemblage : chaque exemplaire est fabriqué à la main, avec attention aux détails.</p>
+    </div>
+    <div class="proc-step">
+      <span class="proc-n">06</span>
+      <span class="proc-icon">📦</span>
+      <div class="proc-title">EXPÉDITION</div>
+      <p class="proc-desc">Emballé avec soin et expédié en point relais ou à domicile, avec suivi. Livraison en point relais offerte dès 150€.</p>
+    </div>
+  </div>
+
+  <div class="sources">
+    <div class="source">
+      <div class="source-title">🎧 N'importe quelle playlist ou album</div>
+      <p>Spotify, Apple Music, Deezer, YouTube, SoundCloud… Envoie-moi le lien, je récupère tout.</p>
+    </div>
+    <div class="source">
+      <div class="source-title">🎤 Ta propre musique</div>
+      <p>Tu es artiste ? Envoie tes fichiers audio (WAV, FLAC, MP3) et je réalise ton album physique.</p>
+    </div>
+    <div class="source">
+      <div class="source-title">📸 Tes photos pour la cover</div>
+      <p>Envoie tes photos ou visuels pour la jaquette, ou laisse-moi créer l'artwork de A à Z.</p>
+    </div>
+  </div>
+
+  <div class="dm-row">
+    <a href="https://www.instagram.com/visionary_clay" target="_blank" rel="noopener" class="btn-primary"><svg class="ico" aria-hidden="true"><use href="#ico-ig"/></svg> DM sur Instagram</a>
+    <a href="https://www.tiktok.com/@visionary_clay" target="_blank" rel="noopener" class="btn-outline"><svg class="ico" aria-hidden="true"><use href="#ico-tt"/></svg> DM sur TikTok</a>
+    <a href="mailto:contact.visionaryclay@gmail.com?subject=Demande%20CD%20%2F%20DVD" class="btn-outline">✉ Par mail</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="s-label">FAQ</div>
+  <h2 class="s-title">TES QUESTIONS,<br>MES RÉPONSES</h2>
+  <div class="faq-grid">
+
+    <div class="faq-item">
+      <div class="faq-q"><span>C'est quoi un bracelet Bazo ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Un bracelet de 12 tuiles montées sur élastique, une image collée sur chaque tuile. Tu choisis les 12 images et la couleur des tuiles : noir ou blanc.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Combien ça coûte ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Bracelet : 20€, 50€ les 3, 80€ les 5. CD : 25€, 100€ les 5 (1 offert), et le Pack Artiste à 225€ : 10 CD (1 offert) + 1 bracelet offert. DVD à partir de 30€. Tout est dans la section Bundles.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Quelles images je peux mettre ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">JPG, PNG, HEIC converties par ton téléphone… Le mieux : des images nettes et bien cadrées, la tuile fait 9,5 mm × 13 mm. Pour un logo, prends un PNG transparent : tu choisis la couleur du fond de la tuile dans le studio. Tu dois avoir le droit d'utiliser les images que tu envoies.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Quand est-ce que je paie ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Pas sur le site. Pour un bracelet : tu m'envoies ta maquette, je la vérifie et je te recontacte par mail ou en DM pour le règlement. Pour un CD ou un DVD : uniquement quand tu as validé les maquettes que je t'envoie en message. Je lance la fabrication une fois le règlement reçu.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Je veux un CD précis, comment faire ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Fais-en la demande en DM sur Instagram (@visionary_clay) ou TikTok (@visionary_clay), ou par mail. On cale la tracklist, la jaquette et le disque ensemble, et tu valides la maquette avant fabrication.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Je peux faire plusieurs bracelets différents ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Oui : ajoute un bracelet avec le bouton ＋ du studio. Chacun a ses propres images et sa propre couleur, et tout part dans la même maquette.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Combien de temps ça prend ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Une fois le règlement reçu, compte en général quelques jours pour la fabrication et l'expédition, selon la quantité.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q"><span>Tu peux réaliser n'importe quel album ou playlist ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Oui. Je récupère n'importe quel album ou playlist, depuis n'importe quelle plateforme (Spotify, Apple Music, Deezer, YouTube, SoundCloud…). Envoie-moi simplement le lien en DM.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Je suis artiste, tu peux faire l'album de ma musique ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Bien sûr. Tu m'envoies tes fichiers audio (WAV, FLAC ou MP3) et, si tu veux, tes photos ou visuels pour la cover. Je m'occupe du reste : jaquette, disque, boîtier. Avec le Pack Artiste, tu as en plus un bracelet offert, à personnaliser comme tu veux.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Comment je t'envoie mes fichiers ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Directement en DM sur Instagram ou TikTok, ou via un lien WeTransfer, Google Drive ou Dropbox. Pareil pour tes photos de cover et ton lien de playlist.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Je peux voir une maquette avant la fabrication ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Toujours. Pour un bracelet, tu le vois en 3D directement sur le site. Pour un CD ou un DVD, je te montre les maquettes en photos et en vidéos par message, et on ajuste jusqu'à ce que ce soit parfait. Rien n'est imprimé ni gravé sans ton accord.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Quels formats vidéo tu acceptes ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">MP4, MKV, AVI, MOV : la plupart des formats standards. Pour un DVD, une source en 720p ou 1080p donne le meilleur rendu.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Tu expédies où ? C'est combien ?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a">Partout en France métropolitaine, en point relais (Mondial Relay) ou à domicile (Colissimo), avec suivi. La livraison en point relais est offerte dès 150€ d'achat. Pour l'étranger ou les DOM-TOM, écris-moi en DM.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="s-label cta-label">Prêt ?</div>
+  <h2 class="cta-title">TON STYLE<br>MÉRITE D'ÊTRE<br><span style="color:var(--gold)">PORTÉ.</span></h2>
+  <p class="cta-sub">Crée ton bracelet maintenant, ou écris-moi pour ton CD.</p>
+  <div class="cta-btns">
+    <a href="#bracelets" class="btn-primary" style="font-size:14px;padding:17px 44px">✦ Créer mon bracelet</a>
+    <a href="https://www.instagram.com/visionary_clay" target="_blank" rel="noopener" class="btn-outline" style="font-size:14px;padding:17px 44px"><svg class="ico" aria-hidden="true"><use href="#ico-ig"/></svg> DM sur Instagram</a>
+    <a href="https://www.tiktok.com/@visionary_clay" target="_blank" rel="noopener" class="btn-outline" style="font-size:14px;padding:17px 44px"><svg class="ico" aria-hidden="true"><use href="#ico-tt"/></svg> DM sur TikTok</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="footer-logo" aria-label="VisionaryClay — haut de page">
+        <img src="assets/images/logo-web.png" width="900" height="359" alt="VisionaryClay" loading="lazy">
+      </a>
+      <p class="footer-desc">Bracelets Bazo personnalisés avec tes images, CD et DVD sur mesure. Fait main.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#bracelets">Bracelet Bazo</a></li>
+        <li><a href="#services">CD Custom</a></li>
+        <li><a href="#services">DVD Custom</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Bundles</div>
+      <ul class="footer-links">
+        <li><a href="#bundles">20€ le bracelet</a></li>
+        <li><a href="#bundles">3 bracelets pour 50€</a></li>
+        <li><a href="#bundles">CD + bracelet</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="https://www.instagram.com/visionary_clay" target="_blank" rel="noopener" class="footer-social"><svg class="ico" aria-hidden="true"><use href="#ico-ig"/></svg> Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@visionary_clay" target="_blank" rel="noopener" class="footer-social"><svg class="ico" aria-hidden="true"><use href="#ico-tt"/></svg> TikTok</a></li>
+        <li><a href="mailto:contact.visionaryclay@gmail.com">Par mail</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 VisionaryClay — Tous droits réservés · <a href="/cgv">CGV</a> · <a href="/mentions-legales">Mentions légales</a></span>
+    <div style="display:flex;gap:10px">
+      <a href="https://www.instagram.com/visionary_clay" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><svg class="ico" aria-hidden="true"><use href="#ico-ig"/></svg></a>
+      <a href="https://www.tiktok.com/@visionary_clay" target="_blank" rel="noopener" class="social-link" aria-label="TikTok"><svg class="ico" aria-hidden="true"><use href="#ico-tt"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ENVOI DE LA MAQUETTE -->
+<div class="modal-overlay" id="send-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="send-title">
+    <button class="modal-close" type="button" aria-label="Fermer" data-close-send>×</button>
+
+    <div id="send-form-wrap">
+      <div class="modal-title" id="send-title">ENVOYER MA MAQUETTE</div>
+      <p class="modal-sub">Je reçois ta maquette prête à imprimer et je te recontacte pour le règlement. Rien n'est payé ici.</p>
+      <form id="send-form" class="order-form" novalidate>
+        <div class="shop-field">
+          <label for="sf-bundle">Formule</label>
+          <select class="shop-input" id="sf-bundle"></select>
+          <div class="bz-form-hint" id="sf-bundle-hint"></div>
+        </div>
+        <div class="shop-field"><label for="sf-name">Prénom <span class="req">*</span></label><input class="shop-input" id="sf-name" autocomplete="given-name" maxlength="60" required></div>
+        <div class="shop-field"><label for="sf-email">Email <span class="req">*</span></label><input class="shop-input" id="sf-email" type="email" autocomplete="email" maxlength="160" required></div>
+        <div class="shop-field"><label for="sf-social">Pseudo Instagram / TikTok <span class="opt">(conseillé)</span></label><input class="shop-input" id="sf-social" maxlength="80" placeholder="@ton_pseudo"></div>
+        <div class="shop-field"><label for="sf-msg">Message <span class="opt">(facultatif)</span></label><textarea class="shop-input" id="sf-msg" rows="3" maxlength="1000" placeholder="Une précision ? Pour un bundle avec CD : l'album ou le projet voulu."></textarea></div>
+        <label class="bz-check"><input type="checkbox" id="sf-rights" required> J'ai le droit d'utiliser ces images et j'accepte les <a href="/cgv" target="_blank">CGV</a>.</label>
+        <div class="bz-send-sum" id="sf-sum"></div>
+        <div id="sf-error" hidden></div>
+        <button type="submit" class="btn-primary order-submit" id="sf-submit">✦ Envoyer ma maquette</button>
+        <p class="bz-progress" id="sf-progress" hidden></p>
+      </form>
+    </div>
+
+    <div id="send-done" hidden>
+      <div class="modal-title">MAQUETTE ENVOYÉE ✦</div>
+      <p class="modal-sub">Merci ! Je reviens vers toi très vite pour le règlement et la livraison. Un email de confirmation vient de partir.</p>
+      <p class="bz-done-num">N° de demande : <b id="sd-number"></b></p>
+      <img class="bz-done-img" id="sd-img" alt="Aperçu de ton bracelet">
+      <div class="pay-opts">
+        <a href="https://www.instagram.com/visionary_clay" target="_blank" rel="noopener" class="pay-btn">
+          <div class="pay-icon ig"><svg class="ico" aria-hidden="true"><use href="#ico-ig"/></svg></div>
+          <div><div class="pay-name">Instagram @visionary_clay</div><div class="pay-desc">Envoie-moi ton n° de demande en DM</div></div>
+          <span class="pay-arrow">→</span>
+        </a>
+        <a href="https://www.tiktok.com/@visionary_clay" target="_blank" rel="noopener" class="pay-btn">
+          <div class="pay-icon tt"><svg class="ico" aria-hidden="true" viewBox="0 0 26 26"><use href="#ico-tt-color"/></svg></div>
+          <div><div class="pay-name">TikTok @visionary_clay</div><div class="pay-desc">Ou par là</div></div>
+          <span class="pay-arrow">→</span>
+        </a>
+      </div>
+      <button type="button" class="btn-outline gate-ok" data-new-design>Créer un autre bracelet</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="assets/js/animations.js" defer></script>
+<script src="assets/js/loader.js" defer></script>
+<script src="assets/js/cursor.js" defer></script>
+<script src="assets/js/nav.js" defer></script>
+<script src="assets/js/faq.js" defer></script>
+<script type="module" src="assets/js/bazo/studio.js"></script>
+</body>
+</html>
