@@ -15,25 +15,12 @@ import { z } from 'zod';
 import { config, offers } from './config.js';
 import { db } from './db.js';
 import { jpegInfo, sheetPdf } from './pdf.js';
+import { sheetFrom, publicOffersFrom } from './public-offers.js';
 import { sendOwnerBraceletRequest, sendCustomerBraceletConfirmation } from './email.js';
 
 const B = offers.bracelet;
 
-/** Planche d'impression (mm) — partagée avec le navigateur via /api/offers. */
-export const SHEET = {
-  tiles: B.tiles,
-  tileW: B.tileWidthMm,
-  tileH: B.tileHeightMm,
-  gap: 0,          // tuiles collées les unes aux autres dans une bande
-  bleed: 0,        // pas de fond perdu : les tuiles se touchent, l'image s'arrête au trait de coupe
-  pitch: 22,       // pas vertical entre 2 bandes
-  top: 8,          // marge haute / basse
-  pageW: 210,      // largeur A4 ; la hauteur dépend du nombre de bracelets
-  markOffset: 0.8,
-  markLen: 2.5,
-  dpi: 300,        // planche PNG / PDF
-  tileDpi: 1200,   // tuiles individuelles (utilisées pour le PDF)
-};
+export const SHEET = sheetFrom(offers);
 export const sheetHeightMm = (n) => SHEET.top * 2 + (n - 1) * SHEET.pitch + SHEET.tileH;
 
 export const COLOR_LABEL = Object.fromEntries(B.colors.map((c) => [c.value, c.label]));
@@ -228,11 +215,4 @@ export async function notify(id) {
 }
 
 /** Données publiques pour le navigateur. */
-export function publicOffers() {
-  return {
-    bracelet: { priceCents: B.priceCents, trio: B.trio, colors: B.colors, maxPerRequest: B.maxPerRequest },
-    sheet: SHEET,
-    media: offers.media,
-    bundles: offers.bundles.map(({ proposal, ...b }) => b),
-  };
-}
+export const publicOffers = () => publicOffersFrom(offers);

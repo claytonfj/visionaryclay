@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning src/server.js",
     "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "build:pages": "node scripts/build-pages.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
   },
   "type": "module",

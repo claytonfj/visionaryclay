@@ -169,3 +169,8 @@
 .status-done{border-color:#5bff9a;color:#5bff9a}
 .admin-actions select.shop-input{cursor:pointer}
 .bd-head{margin-bottom:52px}
+
+/* Version GitHub Pages : boutons de l’écran final */
+.sd-actions { display: grid; gap: 10px; margin: 16px 0; }
+.sd-actions > * { width: 100%; margin: 0; text-align: center; justify-content: center; }
+.sd-actions [hidden] { display: none; }

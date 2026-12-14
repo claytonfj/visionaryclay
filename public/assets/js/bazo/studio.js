@@ -2,6 +2,10 @@
 import { h, euros, toast, setLoading, showError } from '../shop/common.js';
 import { loadImageFile, drawTile, panDelta, buildSheet, exportTiles, fitZoom, defaultFraming, DEFAULT_BG } from './render.js';
 import { createViewer } from './bazo3d.js';
+import { prepareRequest } from './static-send.js';
+
+// Version GitHub Pages (scripts/build-pages.mjs) : pas de serveur, le client envoie lui-même son PDF
+const STATIC = document.documentElement.hasAttribute('data-static');
 
 const $ = (id) => document.getElementById(id);
 
@@ -497,6 +501,15 @@ function previewComposite() {
   return out;
 }
 
+function showDone(preview) {
+  state.sent = true;
+  const img = $('sd-img');
+  img.hidden = !preview;
+  if (preview) img.src = preview;
+  $('send-form-wrap').hidden = true;
+  $('send-done').hidden = false;
+}
+
 async function submit(e) {
   e.preventDefault();
   const btn = $('sf-submit');
@@ -518,9 +531,9 @@ async function submit(e) {
     progress.textContent = 'Préparation du fichier d’impression…';
     await new Promise((r) => setTimeout(r, 30));
     const S = state.S;
-    const sheet = buildSheet(state.bracelets, S);
-    const sheetPng = sheet.toDataURL('image/png');
-    const sheetJpg = sheet.toDataURL('image/jpeg', 0.95);
+    const sheet = STATIC ? null : buildSheet(state.bracelets, S);
+    const sheetPng = sheet?.toDataURL('image/png');
+    const sheetJpg = sheet?.toDataURL('image/jpeg', 0.95);
     const total = state.bracelets.length * S.tiles;
     progress.textContent = 'Découpe des tuiles en haute définition…';
     await new Promise((r) => setTimeout(r, 30));
@@ -528,6 +541,18 @@ async function submit(e) {
       (n) => { progress.textContent = `Découpe des tuiles en haute définition… ${n}/${total}`; });
     let preview;
     try { preview = viewer ? previewComposite().toDataURL('image/jpeg', 0.85) : undefined; } catch { preview = undefined; }
+
+    if (STATIC) {
+      prepareRequest({
+        firstName, email,
+        social: $('sf-social').value.trim(),
+        message: $('sf-msg').value.trim(),
+        label: q.label, price: euros(q.price),
+        bracelets: state.bracelets, colors: state.offers.bracelet.colors, tiles, S,
+      });
+      showDone(preview);
+      return;
+    }
 
     progress.textContent = 'Envoi de ta maquette…';
     const body = {
@@ -543,13 +568,8 @@ async function submit(e) {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'L’envoi a échoué, réessaie dans un instant.');
 
-    state.sent = true;
     $('sd-number').textContent = data.number;
-    const img = $('sd-img');
-    img.hidden = !preview;
-    if (preview) img.src = preview;
-    $('send-form-wrap').hidden = true;
-    $('send-done').hidden = false;
+    showDone(preview);
   } catch (ex) {
     showError(err, ex.message);
   } finally {
@@ -610,7 +630,7 @@ async function setupViewer() {
 // ── Démarrage ──
 async function init() {
   try {
-    const res = await fetch('/api/offers');
+    const res = await fetch(STATIC ? 'offers.json' : '/api/offers');
     if (!res.ok) throw new Error();
     state.offers = await res.json();
   } catch {

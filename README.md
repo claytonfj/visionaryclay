@@ -47,7 +47,14 @@ npm test         # teste l'envoi d'une maquette, le PDF, l'admin
 
 Sans SMTP configuré, les emails sont enregistrés dans `data/mails/` (ouvrables dans le navigateur).
 
-## Mise en ligne
+## Mise en ligne : GitHub Pages (version sans serveur)
+
+Chaque `git push` sur `main` publie le site via `.github/workflows/pages.yml` : https://claytonfj.github.io/visionaryclay/
+`npm run build:pages` fabrique la même version dans `dist/`. Pas d'admin ni d'email automatique : le PDF est
+fabriqué dans le navigateur du client, qui l'envoie lui-même par mail. Les textes propres à cette version
+sont dans `scripts/build-pages.mjs`.
+
+## Mise en ligne avec serveur (envoi automatique + admin)
 
 Hébergeur Node.js avec **disque persistant** (les maquettes et la base sont dans `data/`).
 Variables : voir `.env.example` (`BASE_URL` en https, `ADMIN_PASSWORD`, `SESSION_SECRET`, `SMTP_*`, `SHOP_OWNER_EMAIL`).
