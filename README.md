@@ -32,7 +32,8 @@ Largeur de tuile différente (9 ou 9,5 mm) : change `tileWidthMm` dans `config/o
 Tout est dans `config/offers.json` (prix en centimes) :
 - bracelet 15 €, 3 pour 40 €, 5 pour 60 € (`bracelet.priceCents`, `bracelet.trio`) ;
 - `bundles` : cartes de la section Bundles. Ceux marqués `"proposal": true` sont des propositions à valider.
-  Un bundle « bracelets seuls » (ex. CREW ×5) s'applique tout seul quand le client crée exactement ce nombre de bracelets.
+  Un bundle « bracelets seuls » (ex. CREW ×5) s'applique tout seul : le studio prend toujours la combinaison de packs la moins chère.
+  Les prix sont aussi écrits en dur dans `public/index.html` (défilant, intro du studio, FAQ, pied de page) et `public/cgv.html`.
 
 Aucun prix n'est encaissé par le site : il est affiché, puis repris dans l'email.
 
