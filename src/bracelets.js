@@ -16,6 +16,7 @@ import { config, offers } from './config.js';
 import { db } from './db.js';
 import { jpegInfo, sheetPdf } from './pdf.js';
 import { sheetFrom, publicOffersFrom } from './public-offers.js';
+import { bestPrice } from '../public/assets/js/bazo/pricing.js';
 import { sendOwnerBraceletRequest, sendCustomerBraceletConfirmation } from './email.js';
 
 const B = offers.bracelet;
@@ -27,21 +28,15 @@ export const COLOR_LABEL = Object.fromEntries(B.colors.map((c) => [c.value, c.la
 
 // ── Prix (indicatif : affiché et repris dans l'email, rien n'est encaissé ici) ──
 
-// Bracelets seuls : prix unitaire, prix trio ; un pack « bracelets seuls » au nombre
-// exact (ex. CREW ×5) s'applique s'il est moins cher.
-export function autoPrice(n) {
-  const trios = Math.floor(n / B.trio.qty);
-  const priceCents = trios * B.trio.priceCents + (n % B.trio.qty) * B.priceCents;
-  const pack = offers.bundles.find((x) => !x.cds && x.bracelets === n && x.priceCents < priceCents);
-  return { priceCents: pack ? pack.priceCents : priceCents, fullPriceCents: n * B.priceCents, pack };
-}
+// Bracelets seuls : combinaison la moins chère de packs, trios et bracelets à l'unité
+export const autoPrice = (n) => bestPrice(offers, n);
 
 export function quote(bundleId, n) {
   const b = offers.bundles.find((x) => x.id === bundleId && x.cds > 0);
   if (!b) {
-    const { pack, ...p } = autoPrice(n);
-    const label = `${pack ? `${pack.name} — ` : ''}${n === 1 ? '1 bracelet' : `${n} bracelets`}`;
-    return { id: pack?.id ?? 'auto', label, cds: 0, ...p };
+    const { pack, name, priceCents, fullPriceCents } = autoPrice(n);
+    const label = `${name ? `${name} — ` : ''}${n === 1 ? '1 bracelet' : `${n} bracelets`}`;
+    return { id: pack?.id ?? 'auto', label, cds: 0, priceCents, fullPriceCents };
   }
   if (b.bracelets !== n) return { error: `Le pack ${b.name} contient ${b.bracelets} bracelet${b.bracelets > 1 ? 's' : ''} : tu en as créé ${n}.` };
   return { id: b.id, label: `${b.name} — ${b.contents}`, cds: b.cds, priceCents: b.priceCents, fullPriceCents: b.fullPriceCents };

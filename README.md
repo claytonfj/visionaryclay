@@ -30,7 +30,7 @@ Largeur de tuile différente (9 ou 9,5 mm) : change `tileWidthMm` dans `config/o
 ## Prix et bundles
 
 Tout est dans `config/offers.json` (prix en centimes) :
-- bracelet 20 €, 3 pour 50 € (`bracelet.priceCents`, `bracelet.trio`) ;
+- bracelet 15 €, 3 pour 40 €, 5 pour 60 € (`bracelet.priceCents`, `bracelet.trio`) ;
 - `bundles` : cartes de la section Bundles. Ceux marqués `"proposal": true` sont des propositions à valider.
   Un bundle « bracelets seuls » (ex. CREW ×5) s'applique tout seul quand le client crée exactement ce nombre de bracelets.
 

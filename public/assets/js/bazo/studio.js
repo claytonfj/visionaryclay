@@ -3,6 +3,7 @@ import { h, euros, toast, setLoading, showError } from '../shop/common.js';
 import { loadImageFile, drawTile, panDelta, buildSheet, exportTiles, fitZoom, defaultFraming, DEFAULT_BG } from './render.js';
 import { createViewer } from './bazo3d.js';
 import { prepareRequest } from './static-send.js';
+import { bestPrice, nextPack } from './pricing.js';
 
 // Version GitHub Pages (scripts/build-pages.mjs) : pas de serveur, le client envoie lui-même son PDF
 const STATIC = document.documentElement.hasAttribute('data-static');
@@ -28,13 +29,10 @@ const newTile = (src, prev) => ({ src, ...defaultFraming(src, state.S), bg: prev
 const hasWork = () => state.bracelets.some((b) => filledCount(b) > 0);
 
 // ── Prix ──
-// Bracelets seuls : 20€ pièce, 50€ les 3 ; un pack « bracelets seuls » au nombre exact (ex. CREW ×5) s'applique s'il est moins cher.
+// Bracelets seuls : combinaison la moins chère de packs, trios et bracelets à l'unité (pricing.js)
 function autoPrice(n) {
-  const B = state.offers.bracelet;
-  const trios = Math.floor(n / B.trio.qty);
-  const base = { price: trios * B.trio.priceCents + (n % B.trio.qty) * B.priceCents, full: n * B.priceCents, pack: null };
-  const pack = state.offers.bundles.find((b) => !b.cds && b.bracelets === n && b.priceCents < base.price);
-  return pack ? { price: pack.priceCents, full: base.full, pack } : base;
+  const p = bestPrice(state.offers, n);
+  return { price: p.priceCents, full: p.fullPriceCents, pack: p.pack, name: p.name };
 }
 const cdBundle = () => state.offers.bundles.find((x) => x.id === state.bundleId && x.cds > 0) ?? null;
 function currentQuote() {
@@ -42,7 +40,7 @@ function currentQuote() {
   const b = cdBundle();
   if (b) return { price: b.priceCents, full: b.fullPriceCents, label: `${b.name} — ${b.contents}`, bundle: b, mismatch: b.bracelets !== n };
   const p = autoPrice(n);
-  const label = `${p.pack ? `${p.pack.name} — ` : ''}${n === 1 ? '1 bracelet' : `${n} bracelets`}`;
+  const label = `${p.name ? `${p.name} — ` : ''}${n === 1 ? '1 bracelet' : `${n} bracelets`}`;
   return { ...p, label, bundle: null, mismatch: false };
 }
 
@@ -372,11 +370,8 @@ function renderTotal() {
   $('bz-total-old').textContent = q.full > q.price ? euros(q.full) : '';
   const n = state.bracelets.length;
   let sub = q.bundle ? `Pack ${q.bundle.name}` : q.label;
-  if (!q.bundle && !q.pack) {
-    const B = state.offers.bracelet;
-    const left = B.trio.qty - (n % B.trio.qty);
-    if (left > 0 && left < B.trio.qty) sub += ` · encore ${left} pour le prix trio`;
-  }
+  const next = q.bundle ? null : nextPack(state.offers, n);
+  if (next) sub += ` · encore ${next.missing} pour le pack ${next.name}`;
   $('bz-total-sub').textContent = sub;
 }
 
@@ -445,7 +440,7 @@ function renderSendForm() {
   const sel = $('sf-bundle');
   const p = autoPrice(n);
   sel.replaceChildren(
-    h('option', { value: 'auto' }, `Bracelets seuls${p.pack ? ` (${p.pack.name})` : ''} : ${n === 1 ? '1 bracelet' : `${n} bracelets`} — ${euros(p.price)}`),
+    h('option', { value: 'auto' }, `Bracelets seuls${p.name ? ` (${p.name})` : ''} : ${n === 1 ? '1 bracelet' : `${n} bracelets`} — ${euros(p.price)}`),
     ...state.offers.bundles.filter((b) => b.cds > 0 && b.bracelets > 0)
       .map((b) => h('option', { value: b.id }, `${b.name} (${b.contents}) — ${euros(b.priceCents)}`)));
   if (!cdBundle()) state.bundleId = 'auto';

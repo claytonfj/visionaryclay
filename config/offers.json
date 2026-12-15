@@ -2,8 +2,8 @@
   "_doc": "Prix en centimes. Le site ne prend AUCUN paiement : ces prix sont affichés et repris dans l'email de demande, le paiement se règle ensuite avec le client (DM / mail). Après modification : redémarrer le serveur.",
 
   "bracelet": {
-    "priceCents": 2000,
-    "trio": { "qty": 3, "priceCents": 5000 },
+    "priceCents": 1500,
+    "trio": { "qty": 3, "priceCents": 4000 },
     "tiles": 12,
     "tileWidthMm": 9.5,
     "tileHeightMm": 13,
@@ -26,8 +26,8 @@
       "tag": "Bracelet",
       "contents": "1 bracelet Bazo personnalisé",
       "bracelets": 1, "cds": 0,
-      "priceCents": 2000,
-      "fullPriceCents": 2000
+      "priceCents": 1500,
+      "fullPriceCents": 1500
     },
     {
       "id": "trio",
@@ -35,8 +35,8 @@
       "tag": "Best-seller",
       "contents": "3 bracelets Bazo personnalisés",
       "bracelets": 3, "cds": 0,
-      "priceCents": 5000,
-      "fullPriceCents": 6000,
+      "priceCents": 4000,
+      "fullPriceCents": 4500,
       "featured": true
     },
     {
@@ -45,8 +45,8 @@
       "tag": "Entre potes",
       "contents": "5 bracelets Bazo personnalisés",
       "bracelets": 5, "cds": 0,
-      "priceCents": 8000,
-      "fullPriceCents": 10000
+      "priceCents": 6000,
+      "fullPriceCents": 7500
     },
     {
       "id": "cd-solo",
@@ -74,7 +74,7 @@
       "contents": "10 CD custom (1 offert) + 1 bracelet Bazo offert, à personnaliser comme tu veux",
       "bracelets": 1, "cds": 10,
       "priceCents": 22500,
-      "fullPriceCents": 27000
+      "fullPriceCents": 26500
     }
   ]
 }

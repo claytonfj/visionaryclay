@@ -14,7 +14,7 @@ process.env.SESSION_SECRET = 'x'.repeat(40);
 process.env.SMTP_HOST = '';
 
 const { default: app } = await import('../src/server.js');
-const { SHEET, sheetHeightMm } = await import('../src/bracelets.js');
+const { SHEET, sheetHeightMm, autoPrice } = await import('../src/bracelets.js');
 const { jpegInfo } = await import('../src/pdf.js');
 const { config } = await import('../src/config.js');
 const ORIGIN = new URL(config.baseUrl).origin;
@@ -63,8 +63,8 @@ test('offres publiques', async () => {
   const res = await fetch(`${base}/api/offers`);
   assert.equal(res.status, 200);
   const o = await res.json();
-  assert.equal(o.bracelet.priceCents, 2000);
-  assert.equal(o.bracelet.trio.priceCents, 5000);
+  assert.equal(o.bracelet.priceCents, 1500);
+  assert.equal(o.bracelet.trio.priceCents, 4000);
   assert.equal(o.sheet.tiles, 12);
   assert.ok(o.bundles.length >= 2);
   assert.ok(!('proposal' in o.bundles[0]));
@@ -75,8 +75,8 @@ test('maquette 3 bracelets → prix trio, fichiers et PDF à la bonne taille', a
   const data = await res.json();
   assert.equal(res.status, 201, JSON.stringify(data));
   assert.match(data.number, /^BZ-\d{6}-[A-Z2-9]{4}$/);
-  assert.equal(data.priceCents, 5000);
-  assert.equal(data.fullPriceCents, 6000);
+  assert.equal(data.priceCents, 4000);
+  assert.equal(data.fullPriceCents, 4500);
 
   const dir = path.join(tmp, data.number);
   const pdf = readFileSync(path.join(dir, `planche-${data.number}.pdf`), 'latin1');
@@ -91,11 +91,21 @@ test('maquette 3 bracelets → prix trio, fichiers et PDF à la bonne taille', a
   assert.match(readme, /Tuile 01 : photo-1\.jpg/);
 });
 
+test('prix le plus bas : packs combinés', () => {
+  const at = (n) => autoPrice(n);
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 10].map((n) => at(n).priceCents),
+    [1500, 3000, 4000, 5500, 6000, 7500, 9000, 10000, 12000]);
+  assert.equal(at(6).name, 'CREW + 1');
+  assert.equal(at(8).name, 'CREW + TRIO');
+  assert.equal(at(10).name, 'CREW ×2');
+  assert.equal(at(1).name, null);
+});
+
 test('5 bracelets → pack CREW appliqué automatiquement', async () => {
   const res = await post(payload(5));
   const data = await res.json();
   assert.equal(res.status, 201, JSON.stringify(data));
-  assert.equal(data.priceCents, 8000);
+  assert.equal(data.priceCents, 6000);
 });
 
 test('bundle CD : nombre de bracelets vérifié', async () => {
